@@ -2,8 +2,7 @@
 import sys
 sys.path.insert(0, '.')
 from tools.cosmology import (
-    relic_density, higgsino_relic_density, higgsino_sigma_v,
-    higgsino_indirect, cmb_constraint, v_earth
+    relic_density, higgsino_relic_density, higgsino_indirect, cmb_constraint, v_earth
 )
 
 print("=" * 70)
@@ -37,7 +36,7 @@ print(f"Expected ~0.12: {'PASS' if 0.08 < r_1100['omega_h2'] < 0.16 else 'FAIL'}
 print("\n--- Test 3: Indirect detection ---")
 # Elastic higgsino at 1.1 TeV
 ind_elastic = higgsino_indirect(1100.0, 0.0)
-print(f"Elastic higgsino (1.1 TeV):")
+print("Elastic higgsino (1.1 TeV):")
 print(f"  sigma_v_today = {ind_elastic['sigma_v_today_cm3_s']:.2e} cm^3/s")
 print(f"  Fermi limit = {ind_elastic['fermi_limit_cm3_s']:.2e} cm^3/s")
 print(f"  Excluded: {ind_elastic['excluded']}")
@@ -45,12 +44,12 @@ print(f"  Note: {ind_elastic['note']}")
 
 # Inelastic higgsino at 1.1 TeV with delta = 350 keV
 ind_inelastic = higgsino_indirect(1100.0, 350.0)
-print(f"\nInelastic higgsino (1.1 TeV, delta=350 keV):")
+print("\nInelastic higgsino (1.1 TeV, delta=350 keV):")
 print(f"  sigma_v_today = {ind_inelastic['sigma_v_today_cm3_s']:.2e} cm^3/s")
 print(f"  Fermi limit = {ind_inelastic['fermi_limit_cm3_s']:.2e} cm^3/s")
 print(f"  Excluded: {ind_inelastic['excluded']}")
 print(f"  Note: {ind_inelastic['note']}")
-print(f"  KEY: Inelastic suppresses indirect detection!")
+print("  KEY: Inelastic suppresses indirect detection!")
 
 # Test 4: CMB constraint
 print("\n--- Test 4: CMB energy injection ---")

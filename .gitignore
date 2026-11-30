@@ -8,3 +8,8 @@ output/*.png
 output/*.pdf
 .DS_Store
 .venv2
+.pytest_cache/
+.ruff_cache/
+.venv/
+output/
+*.part

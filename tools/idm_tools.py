@@ -5,19 +5,14 @@ Each function returns a dict with results, citations, and interpretation.
 """
 
 import os
-import json
 import numpy as np
 
 from tools.nuclear import (
-    dRdER_inelastic, dRdER_xenon, expected_events_lz,
-    helm_form_factor_squared, v_min_inelastic, spectral_shape,
-    R_0_total, sigma_0_SI, higgsino_sigma_n, E_R_peak, reduced_mass,
-    lz_efficiency, XENON_ISOTOPES, AMU_GEV, C_KM_S,
-    LZ_EXPOSURE_TY, LZ_ER_MIN, LZ_ER_MAX,
+    dRdER_xenon, expected_events_lz,
+    v_min_inelastic, higgsino_sigma_n, E_R_peak, lz_efficiency, AMU_GEV, LZ_EXPOSURE_TY, LZ_ER_MIN, LZ_ER_MAX,
 )
 from tools.cosmology import (
-    higgsino_relic_density, higgsino_sigma_v,
-    higgsino_indirect, cmb_constraint, v_earth,
+    higgsino_relic_density, higgsino_indirect, cmb_constraint, v_earth,
     relic_density, OMEGA_DM_H2_PLANCK, OMEGA_DM_H2_ERR,
 )
 
@@ -259,15 +254,16 @@ def check_all_constraints_tool(m_chi_GeV=1100.0, delta_keV=350.0,
     }
 
 
-def scan_mass_splitting_tool(
+def scan_mass_splitting_grid(
     m_chi_min=500, m_chi_max=2000, n_m=20,
     delta_min=100, delta_max=500, n_d=20,
     is_higgsino=True,
-    output_dir="output",
 ):
-    """Scan the (m_chi, delta) plane checking all constraints."""
-    os.makedirs(output_dir, exist_ok=True)
+    """Evaluate every constraint on the (m_chi, delta) grid (no files written).
 
+    Returns m_chi [n_m], delta [n_d] and the [n_d, n_m] arrays M, D, N_lz,
+    omega, viable - exactly what scan_mass_splitting_tool saves.
+    """
     m_arr = np.linspace(m_chi_min, m_chi_max, n_m)
     d_arr = np.linspace(delta_min, delta_max, n_d)
     M, D = np.meshgrid(m_arr, d_arr)
@@ -296,6 +292,32 @@ def scan_mass_splitting_tool(
                 ind = higgsino_indirect(mc, dc)
                 indirect_ok = not ind["excluded"]
             viable[i, j] = relic_ok and indirect_ok
+
+    return {"m_chi": m_arr, "delta": d_arr, "M": M, "D": D,
+            "N_lz": N_lz, "omega": omega, "viable": viable}
+
+
+def scan_mass_splitting_tool(
+    m_chi_min=500, m_chi_max=2000, n_m=20,
+    delta_min=100, delta_max=500, n_d=20,
+    is_higgsino=True,
+    output_dir="output",
+    grid=None,
+):
+    """Scan the (m_chi, delta) plane checking all constraints.
+
+    ``grid``: a precomputed scan_mass_splitting_grid result (e.g. from an
+    HPC dispatch of the same kernel); None computes it here.
+    """
+    os.makedirs(output_dir, exist_ok=True)
+
+    if grid is None:
+        grid = scan_mass_splitting_grid(m_chi_min, m_chi_max, n_m,
+                                        delta_min, delta_max, n_d, is_higgsino)
+    m_arr, d_arr = np.asarray(grid["m_chi"]), np.asarray(grid["delta"])
+    M, D = np.asarray(grid["M"]), np.asarray(grid["D"])
+    N_lz, omega = np.asarray(grid["N_lz"]), np.asarray(grid["omega"])
+    viable = np.asarray(grid["viable"], dtype=bool)
 
     # Save data
     scan_file = os.path.join(output_dir, "scan_idm.npz")
@@ -536,7 +558,6 @@ def plot_constraint_summary_tool(
 
     # Mark best-fit point
     if np.any(good):
-        idx = np.unravel_index(np.argmin(np.abs(N_lz[good] - 1.0)), N_lz[good].shape)
         # Find the best-fit (N_lz closest to 1) among good points
         good_mask = good.flatten()
         N_flat = N_lz.flatten()

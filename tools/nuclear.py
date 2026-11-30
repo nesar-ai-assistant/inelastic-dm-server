@@ -241,7 +241,7 @@ def dRdER_xenon(E_R_keV, m_chi_GeV, delta_keV=0.0, sigma_n_cm2=None,
     """Differential rate summed over natural xenon isotopes [evts/keV/kg/day]."""
     E_R = np.atleast_1d(np.float64(E_R_keV))
     total = np.zeros_like(E_R)
-    for A, (Z, m_iso, frac, J) in XENON_ISOTOPES.items():
+    for A, (Z, _m_iso, frac, _J) in XENON_ISOTOPES.items():
         rate = dRdER_inelastic(E_R, m_chi_GeV, delta_keV, sigma_n_cm2,
                                 A=A, Z=Z, v_E_km_s=v_E_km_s,
                                 is_higgsino=is_higgsino)

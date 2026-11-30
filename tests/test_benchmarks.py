@@ -3,12 +3,10 @@ import sys
 sys.path.insert(0, '.')
 
 from tools.nuclear import (
-    dRdER_inelastic, dRdER_xenon, expected_events_lz,
-    helm_form_factor_squared, v_min_inelastic, spectral_shape,
-    R_0_total, sigma_0_SI, higgsino_sigma_n, E_R_peak, reduced_mass,
+    dRdER_inelastic, expected_events_lz,
+    helm_form_factor_squared, v_min_inelastic, R_0_total, sigma_0_SI, higgsino_sigma_n, E_R_peak, reduced_mass,
     AMU_GEV
 )
-import numpy as np
 
 print("=" * 70)
 print("BENCHMARK TESTS FOR CORRECTED RATE FORMULA")
@@ -53,7 +51,7 @@ vm_248 = v_min_inelastic(248.0, m_chi_h, m_N_xe, delta)
 print(f"E_R_peak(1.1 TeV, 350 keV) = {E_peak:.0f} keV")
 print(f"v_min at peak = {vm_peak:.0f} km/s")
 print(f"v_min at 248 keV = {vm_248:.0f} km/s")
-print(f"v_esc + v_E = 776 km/s")
+print("v_esc + v_E = 776 km/s")
 print(f"248 keV event accessible: {vm_248 < 776}")
 
 # What delta gives E_peak = 248 keV?
