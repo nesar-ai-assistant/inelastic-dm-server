@@ -1,6 +1,6 @@
 # Inelastic Dark Matter MCP Server
 
-[![CI](https://github.com/nesar-ai-assistant/inelastic-dm-server/actions/workflows/ci.yml/badge.svg)](https://github.com/nesar-ai-assistant/inelastic-dm-server/actions/workflows/ci.yml)
+[![CI](https://github.com/nesar/inelastic-dm-server/actions/workflows/ci.yml/badge.svg)](https://github.com/nesar/inelastic-dm-server/actions/workflows/ci.yml)
 `analysis` `trial` `physics` `HPC`  ·  part of the [HEP-KE MCP server library](https://hep-ke.github.io/hep-mcp-servers/)
 
 **Q2C Bridge: Particle physics → Cosmological observables**
@@ -100,7 +100,7 @@ tests/
 ## Install and run
 
 ```bash
-git clone https://github.com/nesar-ai-assistant/inelastic-dm-server.git && cd inelastic-dm-server
+git clone https://github.com/nesar/inelastic-dm-server.git && cd inelastic-dm-server
 uv sync                                  # creates this server's own .venv from uv.lock
 ./run_server.sh                          # stdio (what agent clients launch)
 ./run_server.sh --transport streamable-http --port 8008   # URL endpoint at http://127.0.0.1:8008/mcp
